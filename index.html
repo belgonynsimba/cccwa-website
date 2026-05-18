@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Congolese Catholic Community of Washington State</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #B8924A;
+    --gold-light: #D4AA6A;
+    --gold-pale: #F5EDD8;
+    --ivory: #FAF8F3;
+    --cream: #F2EDE2;
+    --deep: #1C1A15;
+    --mid: #4A4438;
+    --muted: #8A8070;
+    --blue-deep: #1A2B4A;
+    --blue-mid: #2C4470;
+    --parchment: #EDE6D5;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Jost', sans-serif; background: var(--ivory); color: var(--deep); font-weight: 300; line-height: 1.7; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(28,26,21,0.97);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 64px;
+    border-bottom: 1px solid rgba(184,146,74,0.25);
+  }
+  .nav-brand { display: flex; align-items: center; gap: 12px; }
+  .nav-cross { font-size: 22px; color: var(--gold); }
+  .nav-title { font-family: 'Cormorant Garamond', serif; font-size: 14px; font-weight: 500; letter-spacing: 0.06em; color: #EDE6D5; line-height: 1.2; }
+  .nav-title span { display: block; font-size: 11px; font-weight: 300; color: var(--gold-light); letter-spacing: 0.12em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #BFB8A8; text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* HERO */
+  .hero { position: relative; min-height: 520px; background: var(--blue-deep); display: flex; align-items: center; overflow: hidden; }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(184,146,74,0.08) 0%, transparent 70%),
+      repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(255,255,255,0.02) 60px),
+      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(255,255,255,0.02) 60px);
+  }
+  .hero-ornament { position: absolute; right: 6%; top: 50%; transform: translateY(-50%); opacity: 0.07; font-size: 260px; line-height: 1; font-family: 'Cormorant Garamond', serif; color: var(--gold); user-select: none; }
+  .hero-content { position: relative; z-index: 2; padding: 4rem 3.5rem; max-width: 560px; }
+  .hero-eyebrow { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 10px; }
+  .hero-eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
+  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 300; line-height: 1.15; color: #EDE6D5; margin-bottom: 1.25rem; }
+  .hero h1 em { font-style: italic; color: var(--gold-light); }
+  .hero p { font-size: 15px; color: #9A9284; line-height: 1.8; margin-bottom: 2rem; max-width: 400px; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: var(--deep); padding: 13px 28px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; text-decoration: none; border: none; cursor: pointer; font-family: 'Jost', sans-serif; transition: background 0.2s; }
+  .hero-cta:hover { background: var(--gold-light); }
+
+  /* MASS STRIP */
+  .mass-strip { background: var(--blue-mid); padding: 1.25rem 3.5rem; display: flex; align-items: center; gap: 3rem; border-bottom: 1px solid rgba(184,146,74,0.2); flex-wrap: wrap; }
+  .mass-item { display: flex; align-items: center; gap: 12px; }
+  .mass-icon { color: var(--gold); font-size: 18px; }
+  .mass-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-light); }
+  .mass-time { font-size: 14px; color: #D4CFC5; }
+  .mass-divider { width: 1px; height: 36px; background: rgba(184,146,74,0.2); }
+
+  /* SECTIONS */
+  section { padding: 4.5rem 3.5rem; }
+  .section-header { text-align: center; margin-bottom: 3rem; }
+  .section-eyebrow { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; line-height: 1.2; color: var(--blue-deep); }
+  .section-rule { width: 48px; height: 1px; background: var(--gold); margin: 1rem auto 0; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+  .about-visual { position: relative; background: var(--parchment); border: 1px solid rgba(184,146,74,0.2); padding: 2.5rem; text-align: center; }
+  .cross-large { font-size: 80px; color: var(--gold); opacity: 0.5; line-height: 1; font-family: serif; margin-bottom: 1rem; }
+  .about-visual-text { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-style: italic; color: var(--mid); line-height: 1.6; }
+  .about-text h2 { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; color: var(--blue-deep); margin-bottom: 1.25rem; }
+  .about-text p { color: var(--muted); font-size: 15px; margin-bottom: 1rem; }
+
+  /* VALUES */
+  .values-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: rgba(184,146,74,0.15); border: 1px solid rgba(184,146,74,0.15); margin-top: 2.5rem; }
+  .value-card { background: var(--ivory); padding: 2rem 1.75rem; text-align: center; }
+  .value-icon { font-size: 28px; color: var(--gold); margin-bottom: 1rem; }
+  .value-title { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 500; color: var(--blue-deep); margin-bottom: 0.5rem; }
+  .value-text { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  /* MINISTRIES */
+  .ministries-bg { background: var(--cream); }
+  .ministries-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .ministry-card { background: var(--ivory); border: 1px solid rgba(184,146,74,0.18); padding: 2rem 1.75rem; transition: border-color 0.2s, transform 0.2s; }
+  .ministry-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .min-icon { width: 48px; height: 48px; background: var(--blue-deep); display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; color: var(--gold-light); font-size: 22px; }
+  .min-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500; color: var(--blue-deep); margin-bottom: 0.5rem; }
+  .min-desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 1.25rem; }
+  .min-link { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .min-link:hover { color: var(--gold-light); }
+
+  /* EVENTS */
+  .events-list { display: flex; flex-direction: column; gap: 1px; background: rgba(184,146,74,0.15); }
+  .event-row { background: var(--ivory); display: flex; align-items: center; gap: 2rem; padding: 1.5rem 2rem; transition: background 0.2s; }
+  .event-row:hover { background: var(--gold-pale); }
+  .event-date { min-width: 56px; text-align: center; border-right: 1px solid rgba(184,146,74,0.2); padding-right: 1.5rem; }
+  .event-day { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; color: var(--blue-deep); line-height: 1; }
+  .event-mon { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); }
+  .event-info { flex: 1; }
+  .event-title { font-size: 15px; font-weight: 500; color: var(--blue-deep); margin-bottom: 2px; }
+  .event-meta { font-size: 13px; color: var(--muted); }
+  .event-cat { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 10px; border: 1px solid rgba(184,146,74,0.4); color: var(--gold); white-space: nowrap; }
+
+  /* GALLERY */
+  .gallery-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 180px 180px; gap: 6px; }
+  .gallery-item { background: var(--blue-deep); display: flex; align-items: center; justify-content: center; font-size: 40px; color: rgba(184,146,74,0.25); overflow: hidden; position: relative; }
+  .gallery-item:first-child { grid-row: span 2; }
+  .gallery-label { position: absolute; bottom: 12px; left: 12px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(237,230,213,0.6); background: rgba(28,26,21,0.5); padding: 4px 10px; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* CONTACT */
+  .contact-bg { background: var(--blue-deep); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-info h2 { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 300; color: #EDE6D5; margin-bottom: 1.5rem; }
+  .contact-item { display: flex; gap: 1rem; margin-bottom: 1.25rem; align-items: flex-start; }
+  .contact-icon { color: var(--gold); font-size: 18px; margin-top: 2px; }
+  .contact-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 3px; }
+  .contact-val { font-size: 14px; color: #9A9284; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-field { margin-bottom: 1rem; }
+  .form-field label { display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 6px; }
+  .form-field input, .form-field textarea, .form-field select { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(184,146,74,0.25); padding: 11px 14px; color: #EDE6D5; font-family: 'Jost', sans-serif; font-size: 14px; outline: none; transition: border-color 0.2s; }
+  .form-field input:focus, .form-field textarea:focus, .form-field select:focus { border-color: var(--gold); }
+  .form-field textarea { min-height: 100px; resize: vertical; }
+  .form-field select option { background: var(--blue-deep); color: #EDE6D5; }
+  .btn-submit { width: 100%; background: var(--gold); border: none; padding: 14px; font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; color: var(--deep); cursor: pointer; transition: background 0.2s; }
+  .btn-submit:hover { background: var(--gold-light); }
+
+  /* FOOTER */
+  footer { background: var(--deep); padding: 2rem 3.5rem; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(184,146,74,0.15); flex-wrap: wrap; gap: 1rem; }
+  .footer-text { font-size: 12px; color: #5A5448; }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5A5448; text-decoration: none; }
+  .footer-links a:hover { color: var(--gold-light); }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 24px; right: 24px; z-index: 999; background: var(--blue-deep); border: 1px solid var(--gold); color: #EDE6D5; padding: 14px 20px; font-size: 13px; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    section { padding: 3rem 1.5rem; }
+    .hero-content { padding: 3rem 1.5rem; }
+    .hero h1 { font-size: 36px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .ministries-grid { grid-template-columns: 1fr; }
+    .values-row { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:first-child { grid-row: span 1; grid-column: span 2; }
+    .mass-strip { gap: 1.5rem; padding: 1rem 1.5rem; }
+    .mass-divider { display: none; }
+    footer { flex-direction: column; align-items: flex-start; padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-cross">✝</div>
+    <div class="nav-title">
+      Congolese Catholic Community
+      <span>Washington State</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#ministries">Ministries</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ornament">✝</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Welcome to our community</div>
+    <h1>United in <em>Faith,</em><br>Rooted in <em>Heritage</em></h1>
+    <p>A warm and prayerful Catholic community serving Congolese families across Washington State — gathering in worship, fellowship, and service.</p>
+    <a class="hero-cta" href="#ministries">Explore Our Ministries →</a>
+  </div>
+</div>
+
+<!-- MASS TIMES -->
+<div class="mass-strip">
+  <div class="mass-item">
+    <i class="ti ti-clock mass-icon"></i>
+    <div>
+      <div class="mass-label">Sunday Mass</div>
+      <div class="mass-time">10:00 AM — French &amp; Lingala</div>
+    </div>
+  </div>
+  <div class="mass-divider"></div>
+  <div class="mass-item">
+    <i class="ti ti-map-pin mass-icon"></i>
+    <div>
+      <div class="mass-label">Location</div>
+      <div class="mass-time">Seattle, Washington</div>
+    </div>
+  </div>
+  <div class="mass-divider"></div>
+  <div class="mass-item">
+    <i class="ti ti-calendar mass-icon"></i>
+    <div>
+      <div class="mass-label">Prayer Group</div>
+      <div class="mass-time">Fridays at 7:00 PM</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="cross-large">✝</div>
+      <div class="about-visual-text">
+        "Where two or three gather in my name,<br>there I am with them."<br>
+        <span style="font-size:14px; font-style:normal; color: var(--muted);">— Matthew 18:20</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <h2>A Family Far From Home,<br>Close to God</h2>
+      <p>Founded to serve Congolese Catholics in Washington State, our community is a spiritual home for families, students, and individuals from the Democratic Republic of Congo and beyond.</p>
+      <p>We celebrate the richness of Congolese culture through music, language, and tradition, while remaining deeply rooted in the universal Catholic faith.</p>
+      <p>Whether you are new to the state, looking for community, or simply seeking a place to worship — you are warmly welcome here.</p>
+    </div>
+  </div>
+
+  <div class="values-row">
+    <div class="value-card">
+      <div class="value-icon"><i class="ti ti-heart"></i></div>
+      <div class="value-title">Faith</div>
+      <div class="value-text">Grounded in Catholic teaching and the sacramental life of the Church.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon"><i class="ti ti-users"></i></div>
+      <div class="value-title">Community</div>
+      <div class="value-text">A welcoming family where every member is known, loved, and supported.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon"><i class="ti ti-world"></i></div>
+      <div class="value-title">Heritage</div>
+      <div class="value-text">Honoring the beauty of Congolese culture, language, and tradition.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MINISTRIES -->
+<section id="ministries" class="ministries-bg">
+  <div class="section-header">
+    <div class="section-eyebrow">Serve &amp; Belong</div>
+    <div class="section-title">Our Ministries</div>
+    <div class="section-rule"></div>
+  </div>
+  <div class="ministries-grid">
+    <div class="ministry-card">
+      <div class="min-icon"><i class="ti ti-music"></i></div>
+      <div class="min-title">Choir</div>
+      <div class="min-desc">Our vibrant choir leads the community in worship through Congolese sacred music, hymns in French, Lingala, and Swahili. Rehearsals every Saturday morning.</div>
+      <a href="#contact" class="min-link">Learn more →</a>
+    </div>
+    <div class="ministry-card">
+      <div class="min-icon"><i class="ti ti-star"></i></div>
+      <div class="min-title">Youth Group</div>
+      <div class="min-desc">A faith-filled space for young people aged 13–25 to grow spiritually, build friendships, and discover their calling. Activities, retreats, and service projects.</div>
+      <a href="#contact" class="min-link">Learn more →</a>
+    </div>
+    <div class="ministry-card">
+      <div class="min-icon"><i class="ti ti-flower"></i></div>
+      <div class="min-title">Women's Group</div>
+      <div class="min-desc">A sisterhood of faith and support for women of all ages. Monthly gatherings for prayer, sharing, and mutual encouragement through life's seasons.</div>
+      <a href="#contact" class="min-link">Learn more →</a>
+    </div>
+    <div class="ministry-card">
+      <div class="min-icon"><i class="ti ti-shield"></i></div>
+      <div class="min-title">Men's Group</div>
+      <div class="min-desc">Brotherhood grounded in Catholic values. Men gather for prayer, reflection, mentorship, and community service — supporting each other as fathers, husbands, and leaders.</div>
+      <a href="#contact" class="min-link">Learn more →</a>
+    </div>
+    <div class="ministry-card">
+      <div class="min-icon"><i class="ti ti-confetti"></i></div>
+      <div class="min-title">Fellowship</div>
+      <div class="min-desc">After each Sunday Mass, the community gathers for shared meals, conversation, and celebration of life events. No one eats alone here.</div>
+      <a href="#contact" class="min-link">Learn more →</a>
+    </div>
+    <div class="ministry-card">
+      <div class="min-icon"><i class="ti ti-book"></i></div>
+      <div class="min-title">Bible Study</div>
+      <div class="min-desc">Weekly Scripture study open to all members. We journey through the Word of God together in a bilingual, welcoming environment every Friday evening.</div>
+      <a href="#contact" class="min-link">Learn more →</a>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="section-header">
+    <div class="section-eyebrow">Coming Up</div>
+    <div class="section-title">Upcoming Events</div>
+    <div class="section-rule"></div>
+  </div>
+  <div class="events-list">
+    <div class="event-row">
+      <div class="event-date"><div class="event-day">25</div><div class="event-mon">May</div></div>
+      <div class="event-info">
+        <div class="event-title">Sunday Mass — Pentecost Celebration</div>
+        <div class="event-meta">10:00 AM · Parish Hall, Seattle</div>
+      </div>
+      <div class="event-cat">Liturgy</div>
+    </div>
+    <div class="event-row">
+      <div class="event-date"><div class="event-day">31</div><div class="event-mon">May</div></div>
+      <div class="event-info">
+        <div class="event-title">Choir Spring Rehearsal &amp; Showcase</div>
+        <div class="event-meta">9:00 AM · Music Room</div>
+      </div>
+      <div class="event-cat">Choir</div>
+    </div>
+    <div class="event-row">
+      <div class="event-date"><div class="event-day">07</div><div class="event-mon">Jun</div></div>
+      <div class="event-info">
+        <div class="event-title">Youth Group Summer Retreat Planning</div>
+        <div class="event-meta">2:00 PM · Community Center</div>
+      </div>
+      <div class="event-cat">Youth</div>
+    </div>
+    <div class="event-row">
+      <div class="event-date"><div class="event-day">14</div><div class="event-mon">Jun</div></div>
+      <div class="event-info">
+        <div class="event-title">Women's Group Monthly Gathering</div>
+        <div class="event-meta">11:00 AM · Parish Meeting Room</div>
+      </div>
+      <div class="event-cat">Women</div>
+    </div>
+    <div class="event-row">
+      <div class="event-date"><div class="event-day">21</div><div class="event-mon">Jun</div></div>
+      <div class="event-info">
+        <div class="event-title">Community Fellowship Lunch &amp; Cultural Day</div>
+        <div class="event-meta">12:00 PM · Parish Hall — All welcome</div>
+      </div>
+      <div class="event-cat">Fellowship</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section style="padding: 0 3.5rem 4.5rem;">
+  <div class="section-header">
+    <div class="section-eyebrow">Our Life Together</div>
+    <div class="section-title">Community Gallery</div>
+    <div class="section-rule"></div>
+  </div>
+  <div class="gallery-grid">
+    <!-- Replace the emoji content with <img src="your-photo.jpg" alt="..."> inside each gallery-item div -->
+    <div class="gallery-item">✝<div class="gallery-label">Sunday Mass</div></div>
+    <div class="gallery-item" style="font-size:32px;">♪<div class="gallery-label">Choir</div></div>
+    <div class="gallery-item" style="font-size:32px;">🤝<div class="gallery-label">Fellowship</div></div>
+    <div class="gallery-item" style="font-size:32px;">📖<div class="gallery-label">Bible Study</div></div>
+    <div class="gallery-item" style="font-size:32px;">⭐<div class="gallery-label">Youth Group</div></div>
+  </div>
+  <p style="text-align:center; font-size:12px; color: var(--muted); margin-top:1rem; letter-spacing:0.05em;">Replace placeholder tiles with your community photos</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-bg">
+  <div class="section-header">
+    <div class="section-eyebrow" style="color: var(--gold-light);">Get in Touch</div>
+    <div class="section-title" style="color: #EDE6D5;">We'd Love to Hear From You</div>
+    <div class="section-rule"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h2>Join Our<br>Community</h2>
+      <div class="contact-item">
+        <i class="ti ti-map-pin contact-icon"></i>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-val">Seattle, Washington State<br>Meeting address provided upon registration</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <i class="ti ti-clock contact-icon"></i>
+        <div>
+          <div class="contact-label">Sunday Mass</div>
+          <div class="contact-val">Every Sunday at 10:00 AM</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <i class="ti ti-mail contact-icon"></i>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-val">info@ccwa-community.org</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <i class="ti ti-brand-facebook contact-icon"></i>
+        <div>
+          <div class="contact-label">Social</div>
+          <div class="contact-val">Find us on Facebook &amp; WhatsApp</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-field">
+          <label>First name</label>
+          <input type="text" placeholder="Jean" id="fname">
+        </div>
+        <div class="form-field">
+          <label>Last name</label>
+          <input type="text" placeholder="Mukeba" id="lname">
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Email address</label>
+        <input type="email" placeholder="you@example.com" id="femail">
+      </div>
+      <div class="form-field">
+        <label>I'm interested in</label>
+        <select id="fministry">
+          <option value="">Select a ministry…</option>
+          <option>Choir</option>
+          <option>Youth Group</option>
+          <option>Women's Group</option>
+          <option>Men's Group</option>
+          <option>Fellowship</option>
+          <option>Bible Study</option>
+          <option>General Membership</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Message</label>
+        <textarea placeholder="Tell us a little about yourself…" id="fmsg"></textarea>
+      </div>
+      <button class="btn-submit" onclick="handleSubmit()">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-text">© 2026 Congolese Catholic Community of Washington State. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#ministries">Ministries</a>
+    <a href="#events">Events</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast">✓ Message sent — we'll be in touch soon!</div>
+
+<script>
+function handleSubmit() {
+  const f = document.getElementById('fname').value;
+  const e = document.getElementById('femail').value;
+  if (!f || !e) { alert('Please fill in your name and email.'); return; }
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 4000);
+  ['fname','lname','femail','fmsg'].forEach(function(id){ document.getElementById(id).value = ''; });
+  document.getElementById('fministry').selectedIndex = 0;
+}
+</script>
+
+</body>
+</html>
