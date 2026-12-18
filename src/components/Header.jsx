@@ -13,7 +13,7 @@ export default function Header({ current }) {
   useEffect(() => {
     if (!open) return
     const onKey = (e) => { if (e.key === 'Escape') { setOpen(false); toggleRef.current?.focus() } }
-    const onResize = () => { if (window.matchMedia('(min-width: 1101px)').matches) setOpen(false) }
+    const onResize = () => { if (window.matchMedia('(min-width: 1181px)').matches) setOpen(false) }
     document.addEventListener('keydown', onKey)
     window.addEventListener('resize', onResize)
     document.body.classList.add('menu-open')
@@ -28,9 +28,12 @@ export default function Header({ current }) {
     <header className="site-header on-dark">
       <div className="container site-header__inner">
         <a className="brand" href={pageHref('home')} aria-label={`${site.name} — home`}>
-          <CrossMark size={20} className="brand__cross" />
+          <CrossMark size={30} className="brand__cross" />
           <span className="brand__text">
-            <span className="brand__name">{site.shortName}</span>
+            <span className="brand__name brand__name--header">
+              <span className="brand__line">Congolese Catholic</span>{' '}
+              <span className="brand__line">Community</span>
+            </span>
             <span className="brand__region">{site.region}</span>
           </span>
         </a>

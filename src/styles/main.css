@@ -31,6 +31,7 @@
   --success: #2D6A3E;
 
   --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --display: 'Cinzel', 'Cormorant Garamond', Georgia, serif; /* inscription capitals for the community name */
   --sans: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --container: 1180px;
@@ -39,7 +40,7 @@
   --radius: 6px;
   --shadow-sm: 0 1px 2px rgba(28, 26, 21, 0.06), 0 2px 8px rgba(28, 26, 21, 0.05);
   --shadow-md: 0 8px 28px rgba(26, 43, 74, 0.12);
-  --header-h: 72px;
+  --header-h: 92px;
 }
 
 /* ---------- Base ---------- */
@@ -113,6 +114,8 @@ main:focus { outline: none; }
   text-decoration: none; cursor: pointer; line-height: 1.2; text-align: center;
   transition: background-color .2s, color .2s, border-color .2s, transform .2s;
 }
+.btn svg { flex: none; }  /* icons never shrink inside tight rows */
+.site-nav .btn { flex: none; }
 .btn__arrow { transition: transform .2s; }
 .btn:hover .btn__arrow { transform: translateX(3px); }
 .btn--primary { background: var(--gold); color: var(--ink); }
@@ -155,9 +158,9 @@ main:focus { outline: none; }
   border-bottom: 1px solid rgba(184, 146, 74, .25);
 }
 @supports (backdrop-filter: blur(8px)) { .site-header { backdrop-filter: blur(8px); background: rgba(28, 26, 21, .92); } }
-.site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: var(--header-h); }
+.site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: var(--header-h); }
 
-.brand { display: inline-flex; align-items: center; gap: .8rem; text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 1rem; text-decoration: none; }
 .brand__cross { color: var(--gold); flex: none; }
 .brand__text { display: flex; flex-direction: column; line-height: 1.2; white-space: nowrap; }
 .brand__name { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; color: var(--navy-deep); letter-spacing: .02em; }
@@ -167,16 +170,16 @@ a.brand:hover .brand__name { color: var(--navy); }
 .on-dark .brand__region { color: var(--gold-light); }
 .on-dark a.brand:hover .brand__name { color: #fff; }
 
-.site-nav { display: flex; align-items: center; gap: 1.25rem; }
+.site-nav { display: flex; align-items: center; gap: 1rem; }
 .site-nav__list { display: flex; align-items: center; gap: .15rem; }
 .site-nav__list a {
-  display: block; padding: .6rem .7rem; font-size: .8rem; font-weight: 500; letter-spacing: .09em; text-transform: uppercase;
+  display: block; padding: .6rem .62rem; font-size: .8rem; font-weight: 500; letter-spacing: .09em; text-transform: uppercase;
   text-decoration: none; position: relative; white-space: nowrap; color: var(--text);
 }
 .on-dark .site-nav__list a { color: var(--on-dark-muted); }
 .on-dark .site-nav__list a:hover { color: var(--on-dark); }
 .site-nav__list a::after {
-  content: ''; position: absolute; left: .7rem; right: .7rem; bottom: .3rem; height: 2px;
+  content: ''; position: absolute; left: .62rem; right: .62rem; bottom: .3rem; height: 2px;
   background: var(--gold); transform: scaleX(0); transition: transform .25s;
 }
 .site-nav__list a:hover::after { transform: scaleX(1); }
@@ -191,7 +194,7 @@ a.brand:hover .brand__name { color: var(--navy); }
 }
 .nav-toggle:hover { border-color: var(--gold-light); }
 
-@media (max-width: 1100px) {
+@media (max-width: 1180px) {
   /* backdrop-filter would trap the fixed menu panel inside the header */
   .site-header { backdrop-filter: none; background: rgba(28, 26, 21, .98); }
   .nav-toggle { display: inline-flex; }
@@ -215,6 +218,27 @@ a.brand:hover .brand__name { color: var(--navy); }
   .nav-toggle__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
+/* Header lockup: stacked Cinzel name, gold rule, spaced region line */
+.brand__name--header {
+  font-family: var(--display); font-weight: 600; font-size: 1.3rem; letter-spacing: .07em; line-height: 1.12;
+}
+.brand__line { display: block; }               /* "Congolese Catholic" / "Community" */
+.site-header .brand__region {
+  display: flex; align-items: center; gap: .55rem; margin-top: .4rem;
+  font-size: .68rem; letter-spacing: .32em;
+}
+.site-header .brand__region::before { content: ''; width: 22px; height: 1px; background: var(--gold); flex: none; }
+.site-header .brand__cross { width: 26px; height: auto; }
+@media (max-width: 640px) {
+  :root { --header-h: 76px; }
+  .site-header__inner { gap: 1rem; }
+  .brand { gap: .7rem; }
+  .brand__name--header { font-size: 1rem; letter-spacing: .05em; }
+  .site-header .brand__region { font-size: .58rem; letter-spacing: .24em; margin-top: .25rem; }
+  .site-header .brand__region::before { width: 14px; }
+  .site-header .brand__cross { width: 18px; }
+}
+
 /* ---------- Hero (home) ---------- */
 .hero {
   position: relative; overflow: hidden; isolation: isolate;
@@ -235,9 +259,15 @@ a.brand:hover .brand__name { color: var(--navy); }
   height: 130%; width: auto; color: var(--gold); opacity: .09;
 }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }
-.hero h1 { font-size: clamp(2.5rem, 4.8vw, 3.75rem); margin-bottom: 1.4rem; }
+.hero h1 { font-size: clamp(2.4rem, 4.4vw, 3.5rem); margin-bottom: 1.5rem; line-height: 1.08; }
+.hero__title-line { display: block; }
+.hero__title-line + .hero__title-line { margin-top: .1em; }
 .hero h1 em { color: var(--gold-light); }
-.hero__lead { font-size: 1.2rem; max-width: 34em; color: var(--on-dark-muted); }
+.hero__lead { font-size: 1.1rem; line-height: 1.75; max-width: 36em; color: var(--on-dark-muted); }
+.hero__invite {
+  margin-top: 1.25rem !important; max-width: 32em; padding-left: 1rem; border-left: 2px solid var(--gold);
+  font-family: var(--serif); font-style: italic; font-size: 1.35rem; line-height: 1.4; color: var(--on-dark);
+}
 
 /* Featured photo: full image at its natural 4:3 shape, no overlay or crop. */
 .hero__photo { position: relative; margin: 0; }

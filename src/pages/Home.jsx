@@ -1,4 +1,4 @@
-import { about, communityContact, ministries, photos, site, values } from '../data/site.js'
+import { about, communityContact, homeWelcome, ministries, photos, values } from '../data/site.js'
 import { choir } from '../data/choir.js'
 import { allEvents } from '../lib/events.js'
 import { pageHref } from '../lib/links.js'
@@ -44,9 +44,14 @@ export default function Home() {
         <ArchOrnament className="hero__ornament" />
         <div className="container hero__grid">
           <div className="hero__content">
-            <p className="eyebrow">Welcome</p>
-            <h1 id="hero-title">United in <em>faith.</em><br />Rooted in our <em>heritage.</em></h1>
-            <p className="hero__lead">{site.intro}</p>
+            <p className="eyebrow">{homeWelcome.eyebrow}</p>
+            <h1 id="hero-title" className="hero__title">
+              {homeWelcome.headline.map(([lead, word]) => (
+                <span key={word} className="hero__title-line">{lead}<em>{word}</em></span>
+              ))}
+            </h1>
+            <p className="hero__lead">{homeWelcome.body}</p>
+            <p className="hero__invite">{homeWelcome.invitation}</p>
             <div className="btn-row">
               <ButtonLink href={`${pageHref('mass')}#first-visit`} variant="primary" icon="pin">Plan Your Visit</ButtonLink>
               <ButtonLink href={`${pageHref('choir')}#schedule`} variant="light" icon="music">View Choir Schedule</ButtonLink>

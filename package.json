@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/cinzel": "^5.3.1",
     "@fontsource/cormorant-garamond": "^5.3.1",
     "@fontsource/jost": "^5.3.1",
     "@tabler/icons-react": "^3.59.0",

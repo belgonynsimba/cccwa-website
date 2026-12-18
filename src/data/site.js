@@ -23,6 +23,18 @@ export const site = {
   timeZone: 'America/Los_Angeles',
 }
 
+// Homepage welcome text (provided by the community).
+export const homeWelcome = {
+  eyebrow: 'Welcome to Our Community',
+  headline: [
+    ['United in ', 'faith.'],
+    ['Rooted in ', 'heritage.'],
+    ['Growing in ', 'love.'],
+  ],
+  body: 'We are the Congolese Catholic Community of Washington State—a family united in Christ, celebrating our rich heritage and sharing the joy of the Gospel. Through prayer, worship, service, and fellowship, we nurture our faith, support one another, and pass our traditions to the next generation.',
+  invitation: 'Whether you are reconnecting with your roots or joining us for the first time, there is a place for you here.',
+}
+
 // Usual gathering place (provided by the community).
 export const gatheringPlace = {
   name: 'Our Lady Queen of Heaven Church',
