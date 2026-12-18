@@ -26,6 +26,7 @@ export default function Contact() {
                   <p className="contact-list__label">{communityContact.role}</p>
                   <p className="contact-list__name">{communityContact.name}</p>
                   <p><a href={telHref}>{communityContact.phone}</a></p>
+                  <p><a href={`mailto:${communityContact.email}`}>{communityContact.email}</a></p>
                   <p className="contact-list__hint">{communityContact.note}</p>
                 </div>
               </li>

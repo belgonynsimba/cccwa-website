@@ -607,6 +607,7 @@ a.brand:hover .brand__name { color: var(--navy); }
 .info-card__phone { font-size: 1.35rem; font-weight: 500; }
 .info-card__phone a { text-decoration: none; }
 .info-card__phone a:hover { text-decoration: underline; }
+.info-card__email { margin-top: .15rem !important; overflow-wrap: anywhere; }
 .info-card__text { color: var(--text-muted); margin-top: .35rem !important; }
 .info-card__note {
   display: flex; gap: .55rem; align-items: flex-start; margin-top: .9rem !important;

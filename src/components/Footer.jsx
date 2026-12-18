@@ -50,7 +50,11 @@ export default function Footer() {
             </li>
             <li>
               <Icon name="phone" size={18} />
-              <span>{communityContact.name} · <a href={telHref}>{communityContact.phone}</a><br /><small>Community &amp; choir contact</small></span>
+              <span>
+                {communityContact.name} · <a href={telHref}>{communityContact.phone}</a><br />
+                <a href={`mailto:${communityContact.email}`}>{communityContact.email}</a><br />
+                <small>Community &amp; choir contact</small>
+              </span>
             </li>
             <li><Icon name="mail" size={18} /><a href={`mailto:${site.email}`}>{site.email}</a></li>
             {social.facebookUrl && <li><Icon name="facebook" size={18} /><a href={social.facebookUrl} rel="noopener">Facebook</a></li>}

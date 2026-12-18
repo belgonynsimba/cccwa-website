@@ -18,9 +18,8 @@ export const site = {
   tagline: 'United in faith. Rooted in our heritage.',
   intro:
     'A welcoming Congolese Catholic community in Washington State, growing together through prayer, worship, service, and fellowship.',
-  // Provided by the community. Note: as of Dec 2026 the cccwa.com domain is
-  // set to refuse email (null MX); mail must be set up for this to work.
-  email: 'info@cccwa.com',
+  // General community email (cccwa.org mail is hosted by Google Workspace).
+  email: 'info@cccwa.org',
   timeZone: 'America/Los_Angeles',
 }
 
@@ -38,6 +37,7 @@ export const communityContact = {
   name: 'Belgony Nsimba',
   phone: '206-823-4047',
   tel: '+12068234047',
+  email: 'belgony.nsimba@cccwa.org',
   note: 'Contact Belgony for community information or choir participation.',
 }
 

@@ -44,6 +44,7 @@ export function ContactCard({ headingLevel = 3, note = communityContact.note, sh
         <p className="eyebrow eyebrow--plain">{communityContact.role}</p>
         <H className="info-card__title">{communityContact.name}</H>
         <p className="info-card__phone"><a href={telHref}>{communityContact.phone}</a></p>
+        <p className="info-card__email"><a href={`mailto:${communityContact.email}`}>{communityContact.email}</a></p>
         <p className="info-card__text">{note}</p>
         {showButton && (
           <div className="btn-row">
