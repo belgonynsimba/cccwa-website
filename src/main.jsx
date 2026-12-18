@@ -11,6 +11,7 @@ import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
 import MassPrayer from './pages/MassPrayer.jsx'
 import Ministries from './pages/Ministries.jsx'
+import Choir from './pages/Choir.jsx'
 import Events from './pages/Events.jsx'
 import EventsArchive from './pages/EventsArchive.jsx'
 import GalleryPage from './pages/GalleryPage.jsx'
@@ -21,7 +22,7 @@ import NotFound from './pages/NotFound.jsx'
 import { pages } from './data/site.js'
 
 const views = {
-  home: Home, about: About, mass: MassPrayer, ministries: Ministries, events: Events,
+  home: Home, about: About, mass: MassPrayer, ministries: Ministries, choir: Choir, events: Events,
   archive: EventsArchive, gallery: GalleryPage, join: Join, support: Support, contact: Contact,
   'not-found': NotFound,
 }

@@ -1,12 +1,12 @@
 import { communityContact, gatheringPlace, pages, scripture, site, sundayMass } from '../data/site.js'
-import { telHref, DirectionsLink } from './Gathering.jsx'
 import { social } from '../config.js'
 import { pageHref } from '../lib/links.js'
+import { telHref, DirectionsLink } from './Gathering.jsx'
 import { CrossMark } from './Ornaments.jsx'
 import Icon from './Icon.jsx'
 
 const columns = [
-  { title: 'Explore', links: ['home', 'about', 'mass', 'ministries', 'gallery'] },
+  { title: 'Explore', links: ['home', 'about', 'mass', 'ministries', 'choir', 'gallery'] },
   { title: 'Get Involved', links: ['join', 'events', 'archive', 'support', 'contact'] },
 ]
 
@@ -32,15 +32,15 @@ export default function Footer() {
           <nav key={col.title} aria-label={col.title} className="site-footer__col">
             <h2 className="site-footer__title">{col.title}</h2>
             <ul>
-              {col.links.map((k) => <li key={k}><a href={pageHref(k)}>{pages[k].label}</a></li>)}
+              {col.links.map((k) => <li key={k}><a href={pageHref(k)}>{k === 'join' ? 'Join Us' : k === 'support' ? 'Support Our Community' : pages[k].label}</a></li>)}
             </ul>
           </nav>
         ))}
 
         <div className="site-footer__col">
-          <h2 className="site-footer__title">Connect</h2>
+          <h2 className="site-footer__title">Visit &amp; Contact</h2>
           <ul className="site-footer__contact">
-            <li><Icon name="clock" size={18} /><span>{sundayMass.title}, {sundayMass.displayTime}</span></li>
+            <li><Icon name="clock" size={18} /><span>{sundayMass.title}: every Sunday, {sundayMass.displayTime}</span></li>
             <li>
               <Icon name="pin" size={18} />
               <span>

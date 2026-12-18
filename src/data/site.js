@@ -6,18 +6,21 @@ import christmasMassPhotoUrl from '../../images/Messe de Noel.JPG'
 // only the spaces (the built URL may already be percent-encoded).
 const christmasMassPhoto = christmasMassPhotoUrl.replaceAll(' ', '%20')
 
-// All public content lives here. Everything below comes from the community's
-// original website. Do not add clergy, leadership, addresses, schedules or
-// events until they are confirmed by the community.
+// All public content lives here. It comes from the community's original
+// website and details the community has since confirmed. Do not add clergy,
+// leadership, affiliations, schedules or events until they are confirmed.
+// Choir information and the choir schedule live in ./choir.js.
 
 export const site = {
   name: 'Congolese Catholic Community of Washington State',
   shortName: 'Congolese Catholic Community',
   region: 'Washington State',
-  tagline: 'United in Faith, Rooted in Heritage',
+  tagline: 'United in faith. Rooted in our heritage.',
   intro:
-    'A warm and prayerful Catholic community serving Congolese families across Washington State — gathering in worship, fellowship, and service.',
-  email: 'info@ccwa-community.org',
+    'A welcoming Congolese Catholic community in Washington State, growing together through prayer, worship, service, and fellowship.',
+  // Provided by the community. Note: as of Dec 2026 the cccwa.com domain is
+  // set to refuse email (null MX); mail must be set up for this to work.
+  email: 'info@cccwa.com',
   timeZone: 'America/Los_Angeles',
 }
 
@@ -47,9 +50,10 @@ export const scripture = {
 // on any static host, at the domain root or in a sub-folder).
 export const pages = {
   home: { label: 'Home', file: './' },
-  about: { label: 'About Us', file: 'about.html' },
+  about: { label: 'About', file: 'about.html' },
   mass: { label: 'Mass & Prayer', file: 'mass-prayer.html' },
   ministries: { label: 'Ministries', file: 'ministries.html' },
+  choir: { label: 'Choir', file: 'choir.html', parent: 'ministries' },
   events: { label: 'Events', file: 'events.html' },
   archive: { label: 'Past Events', file: 'events-archive.html', parent: 'events' },
   gallery: { label: 'Gallery', file: 'gallery.html' },
@@ -58,17 +62,15 @@ export const pages = {
   contact: { label: 'Contact', file: 'contact.html' },
 }
 
-export const mainNav = ['home', 'about', 'mass', 'ministries', 'events', 'gallery', 'support', 'contact']
+export const mainNav = ['home', 'about', 'mass', 'ministries', 'events', 'gallery', 'contact']
 
-// Weekly schedule. `address` stays null until a public address is confirmed;
-// directions and calendar links appear automatically once it is filled in.
+// Weekly community Mass (confirmed). This is separate from the choir's
+// appearances, which follow their own schedule in ./choir.js.
 export const sundayMass = {
   title: 'Sunday Mass',
   weekday: 0, // Sunday
-  time: '10:00',
-  displayTime: '10:00 AM',
-  durationMinutes: 60,
-  languages: 'French & Lingala',
+  time: '11:00',
+  displayTime: '11:00 AM',
   location: gatheringPlace,
 }
 
@@ -76,8 +78,8 @@ export const weeklyGatherings = [
   {
     icon: 'cross',
     title: 'Sunday Mass',
-    when: 'Every Sunday, 10:00 AM',
-    detail: 'Celebrated in French & Lingala.',
+    when: 'Every Sunday, 11:00 AM',
+    detail: 'Our community gathers for Mass at Our Lady Queen of Heaven Church.',
   },
   {
     icon: 'pray',
@@ -95,7 +97,7 @@ export const weeklyGatherings = [
     icon: 'music',
     title: 'Choir Rehearsal',
     when: 'Saturday mornings',
-    detail: 'Rehearsals for the community choir.',
+    detail: 'Rehearsals for the Congolese Catholic Choir.',
   },
   {
     icon: 'confetti',
@@ -127,7 +129,7 @@ export const ministries = [
     title: 'Choir',
     desc: 'Our vibrant choir leads the community in worship through Congolese sacred music, hymns in French, Lingala, and Swahili.',
     participation: 'Rehearsals every Saturday morning.',
-    media: { href: 'gallery.html#choir', label: 'Watch the choir' },
+    media: { href: 'choir.html', label: 'Choir page & 2027 schedule' },
     contactPerson: true,
   },
   {

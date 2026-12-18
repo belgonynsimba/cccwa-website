@@ -62,7 +62,7 @@ function Lightbox({ images, index, onClose, onMove }) {
 function VideoItem({ item }) {
   return (
     <figure className="gallery__item gallery__video">
-      <video controls preload="metadata" playsInline poster={item.poster} width={item.width} height={item.height}>
+      <video controls preload="none" playsInline poster={item.poster} width={item.width} height={item.height}>
         <source src={item.src} />
         {item.captions && <track kind="captions" src={item.captions} srcLang="en" label="English" default />}
         Your browser cannot play this video. <a href={item.src}>Download the video</a>.

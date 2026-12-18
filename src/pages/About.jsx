@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.jsx'
 import Section from '../components/Section.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { ButtonLink } from '../components/Link.jsx'
+import { pageHref } from '../lib/links.js'
 import { CtaBand } from '../components/Bands.jsx'
 import { ValueCards } from '../components/Cards.jsx'
 import { CrossMark } from '../components/Ornaments.jsx'
@@ -29,7 +30,7 @@ export default function About() {
       </Section>
 
       <Section id="identity" tone="cream" eyebrow="Catholic identity" title="Rooted in the universal Catholic faith" center
-        intro={`We gather each Sunday for Mass in ${sundayMass.languages}, and our choir sings hymns in French, Lingala, and Swahili — honoring Congolese tradition within the life of the Church.`}>
+        intro={`We gather each Sunday for Mass at ${sundayMass.displayTime}, and our choir sings hymns in French, Lingala, and Swahili — honoring Congolese tradition within the life of the Church.`}>
         <ValueCards values={values} />
       </Section>
 
@@ -44,7 +45,7 @@ export default function About() {
       </Section>
 
       <CtaBand title="Come and see" text="Join us for Sunday Mass and fellowship, or reach out with any questions.">
-        <ButtonLink to="mass" variant="primary" arrow>Mass &amp; prayer times</ButtonLink>
+        <ButtonLink href={`${pageHref('mass')}#first-visit`} variant="primary" arrow>Plan your visit</ButtonLink>
         <ButtonLink to="contact" variant="secondary">Contact Us</ButtonLink>
       </CtaBand>
     </>

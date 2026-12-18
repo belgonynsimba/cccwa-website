@@ -1,5 +1,4 @@
-import { events } from '../data/site.js'
-import { splitEvents } from '../lib/dates.js'
+import { allEvents } from '../lib/events.js'
 import PageHero from '../components/PageHero.jsx'
 import Section from '../components/Section.jsx'
 import EventCard from '../components/EventCard.jsx'
@@ -7,7 +6,7 @@ import { ButtonLink } from '../components/Link.jsx'
 import { EmptyState } from '../components/Cards.jsx'
 
 export default function EventsArchive() {
-  const { past } = splitEvents(events)
+  const { past } = allEvents()
   return (
     <>
       <PageHero eyebrow="Events archive" title="Past events" intro="A record of celebrations and gatherings our community has shared.">

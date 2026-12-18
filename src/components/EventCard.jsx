@@ -1,12 +1,11 @@
-import {
-  canAddToCalendar, dateParts, directionsUrl, formatDate, formatTime, googleCalendarUrl,
-  hasConfirmedLocation, icsDataUrl,
-} from '../lib/dates.js'
+import { dateParts, directionsUrl, formatDate, formatTime, hasConfirmedLocation } from '../lib/dates.js'
+import CalendarLinks from './CalendarLinks.jsx'
 import Icon from './Icon.jsx'
 
 export default function EventCard({ event, past = false, headingLevel = 3 }) {
   const H = `h${headingLevel}`
   const d = dateParts(event.date)
+  // Show only confirmed times: the start, and the end if one was given.
   const time = [formatTime(event.startTime), formatTime(event.endTime)].filter(Boolean).join(' – ')
   const loc = event.location
   return (
@@ -24,22 +23,13 @@ export default function EventCard({ event, past = false, headingLevel = 3 }) {
           {time && <li><Icon name="clock" size={18} />{time}</li>}
           {loc && <li><Icon name="pin" size={18} />{[loc.name, loc.address].filter(Boolean).join(', ')}</li>}
         </ul>
-        {event.description && <p>{event.description}</p>}
-        {!past && (canAddToCalendar(event) || hasConfirmedLocation(loc)) && (
+        {event.kind !== 'choir' && event.description && <p>{event.description}</p>}
+        {!past && (
           <div className="event-card__actions">
-            {canAddToCalendar(event) && (
-              <>
-                <a className="text-link" href={googleCalendarUrl(event)} rel="noopener" target="_blank">
-                  <Icon name="calendar-plus" size={16} />Google Calendar<span className="visually-hidden"> (opens in a new tab)</span>
-                </a>
-                <a className="text-link" href={icsDataUrl(event)} download={`${event.id}.ics`}>
-                  <Icon name="calendar-plus" size={16} />Apple / Outlook (.ics)
-                </a>
-              </>
-            )}
+            <CalendarLinks event={event} label={`${event.title}, ${formatDate(event.date)}`} className="calendar-links" />
             {hasConfirmedLocation(loc) && (
               <a className="text-link" href={directionsUrl(loc)} rel="noopener" target="_blank">
-                <Icon name="directions" size={16} />Directions<span className="visually-hidden"> (opens in a new tab)</span>
+                <Icon name="directions" size={16} />Directions<span className="visually-hidden"> to {loc.name} (opens in a new tab)</span>
               </a>
             )}
           </div>

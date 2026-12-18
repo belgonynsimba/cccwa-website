@@ -41,7 +41,7 @@ export function MinistryCard({ ministry, detailed = false, headingLevel = 3 }) {
       )}
       <a
         className="text-link"
-        href={detailed ? pageHref('join', { ministry: ministry.id }) : `${pageHref('ministries')}#${ministry.id}`}
+        href={ministry.id === 'choir' && !detailed ? pageHref('choir') : detailed ? pageHref('join', { ministry: ministry.id }) : `${pageHref('ministries')}#${ministry.id}`}
       >
         {detailed ? <>Get involved<span className="visually-hidden"> in the {ministry.title}</span></> : <>Learn more<span className="visually-hidden"> about the {ministry.title}</span></>}
         <Icon name="arrow" size={16} />

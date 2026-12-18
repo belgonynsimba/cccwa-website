@@ -27,6 +27,7 @@ The site is then published at https://belgonynsimba.github.io/cccwa-website/.
 | What | File |
 | --- | --- |
 | Text, Mass schedule, ministries, events, announcements, gallery | `src/data/site.js` |
+| Choir information and the dated choir schedule (homepage card, choir page, events and calendar links all read it) | `src/data/choir.js` |
 | Form endpoints, registration link, Facebook/WhatsApp links | `src/config.js` |
 | Page titles and search descriptions | the `<title>` and `<meta name="description">` in each root `.html` file |
 | Colours, fonts, layout | `src/styles/main.css` |

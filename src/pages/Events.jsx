@@ -1,5 +1,6 @@
-import { announcements, events } from '../data/site.js'
-import { formatDate, splitEvents } from '../lib/dates.js'
+import { announcements } from '../data/site.js'
+import { formatDate } from '../lib/dates.js'
+import { allEvents } from '../lib/events.js'
 import PageHero from '../components/PageHero.jsx'
 import Section from '../components/Section.jsx'
 import EventCard from '../components/EventCard.jsx'
@@ -9,7 +10,7 @@ import { pageHref } from '../lib/links.js'
 import { EmptyState } from '../components/Cards.jsx'
 
 export default function Events() {
-  const { upcoming, past } = splitEvents(events)
+  const { upcoming, past } = allEvents()
   return (
     <>
       <PageHero eyebrow="Events & announcements" title="What's happening" intro="Upcoming celebrations, gatherings, and news from our community." />
@@ -33,7 +34,7 @@ export default function Events() {
           <div className="event-list">{upcoming.map((e) => <EventCard key={e.id} event={e} />)}</div>
         ) : (
           <EmptyState title="No special events are posted right now">
-            <p>Sunday Mass and our weekly gatherings continue every week. New events will be announced here.</p>
+            <p>Sunday Mass is celebrated every Sunday at 11:00 AM. New events will be announced here.</p>
             <div className="btn-row btn-row--center">
               <ButtonLink to="mass" variant="secondary">See the weekly schedule</ButtonLink>
             </div>

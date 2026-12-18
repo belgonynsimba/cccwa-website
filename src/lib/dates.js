@@ -31,11 +31,12 @@ export function addDays(ymd, days) {
 
 const toMinutes = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m }
 
-// Next occurrence of a weekly gathering; today counts until it has ended.
-export function nextWeekly({ weekday, time, durationMinutes = 60 }, now = new Date()) {
+// Next occurrence of a weekly gathering; today counts until its start time
+// (no duration is assumed).
+export function nextWeekly({ weekday, time }, now = new Date()) {
   const t = nowInTz(now)
   let delta = (weekday - t.weekday + 7) % 7
-  if (delta === 0 && t.minutes >= toMinutes(time) + durationMinutes) delta = 7
+  if (delta === 0 && t.minutes >= toMinutes(time)) delta = 7
   return { date: addDays(t.date, delta), isToday: delta === 0 }
 }
 
@@ -67,10 +68,12 @@ export function splitEvents(events, now = new Date()) {
   }
 }
 
-// ---- Calendar & directions (only offered when date, time and address are confirmed)
+// ---- Calendar & directions (only offered when date, start time, end time or
+// confirmed length, and address are all known — durations are never guessed)
 
 export const hasConfirmedLocation = (loc) => Boolean(loc?.address)
-export const canAddToCalendar = (e) => Boolean(e.date && e.startTime && hasConfirmedLocation(e.location))
+export const canAddToCalendar = (e) =>
+  Boolean(e.date && e.startTime && (e.endTime || e.durationMinutes) && hasConfirmedLocation(e.location))
 
 export function directionsUrl(loc) {
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(loc.address)}`
@@ -80,7 +83,7 @@ const compact = (ymd, hhmm) => `${ymd.replaceAll('-', '')}T${hhmm.replace(':', '
 
 function endOf(e) {
   if (e.endTime) return { date: e.endDate ?? e.date, time: e.endTime }
-  const end = toMinutes(e.startTime) + 90
+  const end = toMinutes(e.startTime) + e.durationMinutes
   return { date: addDays(e.date, Math.floor(end / 1440)), time: `${String(Math.floor((end % 1440) / 60)).padStart(2, '0')}:${String(end % 60).padStart(2, '0')}` }
 }
 

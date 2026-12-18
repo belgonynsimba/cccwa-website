@@ -10,7 +10,7 @@ import { ContactCard, LocationCard } from '../components/Gathering.jsx'
 const steps = [
   { icon: 'user-plus', title: 'Register', text: 'Share your name and how to reach you. Let us know which ministries interest you.' },
   { icon: 'pin', title: 'Confirm before you come', text: `We usually gather at ${gatheringPlace.name} in Tacoma. Please confirm the location and schedule before attending.` },
-  { icon: 'cross', title: 'Join us for Mass', text: `Sunday Mass is at ${sundayMass.displayTime} in ${sundayMass.languages}, followed by fellowship.` },
+  { icon: 'cross', title: 'Join us for Mass', text: `Sunday Mass is celebrated every Sunday at ${sundayMass.displayTime}.` },
 ]
 
 export default function Join() {
