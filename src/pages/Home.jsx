@@ -40,7 +40,7 @@ export default function Home() {
   return (
     <>
       {/* 1. Welcome + main photograph */}
-      <section className="hero" aria-labelledby="hero-title">
+      <section className="hero on-dark" aria-labelledby="hero-title">
         <ArchOrnament className="hero__ornament" />
         <div className="container hero__grid">
           <div className="hero__content">
@@ -49,7 +49,7 @@ export default function Home() {
             <p className="hero__lead">{site.intro}</p>
             <div className="btn-row">
               <ButtonLink href={`${pageHref('mass')}#first-visit`} variant="primary" icon="pin">Plan Your Visit</ButtonLink>
-              <ButtonLink href={`${pageHref('choir')}#schedule`} variant="secondary" icon="music">View Choir Schedule</ButtonLink>
+              <ButtonLink href={`${pageHref('choir')}#schedule`} variant="light" icon="music">View Choir Schedule</ButtonLink>
             </div>
           </div>
           <figure className="hero__photo">

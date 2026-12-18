@@ -25,7 +25,7 @@ export default function Header({ current }) {
   }, [open])
 
   return (
-    <header className="site-header">
+    <header className="site-header on-dark">
       <div className="container site-header__inner">
         <a className="brand" href={pageHref('home')} aria-label={`${site.name} — home`}>
           <CrossMark size={20} className="brand__cross" />
