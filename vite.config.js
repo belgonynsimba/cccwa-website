@@ -22,7 +22,7 @@ function removeStaleAssets() {
     generateBundle(_, bundle) { Object.keys(bundle).forEach((f) => written.add(f)) },
     writeBundle() {
       const dir = join(outDir, 'assets')
-      let files = []
+      let files
       try { files = readdirSync(dir) } catch { return }
       for (const f of files) {
         const path = join(dir, f)
