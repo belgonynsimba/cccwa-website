@@ -15,7 +15,12 @@ npm run preview    # serve the production build locally
 ```
 
 **Deploy the contents of `dist/`**, not the project root. The root `.html`
-files are build inputs.
+files are build inputs; serving them directly gives a blank page.
+
+GitHub Pages deploys automatically through `.github/workflows/deploy-pages.yml`
+on every push to `main`. One-time setup: in the repository's
+**Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
+The site is then published at https://belgonynsimba.github.io/cccwa-website/.
 
 ## Where to edit
 
