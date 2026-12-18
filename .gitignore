@@ -1,0 +1,9 @@
+node_modules
+dist
+*.local
+.DS_Store
+
+# Original full-size media. Web-ready copies (resized, metadata removed) live in
+# public/media/. "images/Messe Bapteme.jpg" contains GPS location data.
+/images/
+/videos/
