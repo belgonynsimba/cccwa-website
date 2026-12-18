@@ -5,5 +5,7 @@ dist
 
 # Original full-size media. Web-ready copies (resized, metadata removed) live in
 # public/media/. "images/Messe Bapteme.jpg" contains GPS location data.
-/images/
+/images/*
+# Published directly by the homepage Christmas Mass section (no GPS data).
+!/images/Messe de Noel.JPG
 /videos/

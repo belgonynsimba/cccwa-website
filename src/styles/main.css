@@ -539,6 +539,29 @@ main:focus { outline: none; }
 .ministry-card__media + .text-link { padding-top: .25rem; }
 .gallery__video video { background: var(--ink); width: 100%; max-height: 460px; object-fit: contain; } /* letterboxed, never cropped */
 
+/* ---------- Christmas Mass (home) ---------- */
+.christmas {
+  position: relative; padding-block: var(--section-y); overflow: hidden;
+  background:
+    radial-gradient(ellipse 50% 70% at 0% 50%, rgba(184, 146, 74, .16), transparent 70%),
+    linear-gradient(180deg, var(--ivory), var(--gold-pale));
+  border-block: 1px solid var(--line);
+}
+.christmas__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.christmas__figure {
+  margin: 0; padding: 10px; border-radius: calc(var(--radius) * 2);
+  background: linear-gradient(145deg, var(--gold), rgba(184, 146, 74, .35));
+  box-shadow: var(--shadow-md);
+}
+/* Whole photo at its natural 4:3 shape: no cropping, so every face stays visible. */
+.christmas__figure img { width: 100%; height: auto; border-radius: var(--radius); background: var(--parchment); }
+.christmas__text h2 { margin-bottom: 1rem; }
+.christmas__verse {
+  margin-top: 1.25rem !important; padding-left: 1rem; border-left: 2px solid var(--gold);
+  font-family: var(--serif); font-style: italic; font-size: 1.3rem; line-height: 1.45; color: var(--blue-deep);
+}
+.christmas__verse cite { display: block; margin-top: .35rem; font-family: var(--sans); font-style: normal; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); }
+
 /* ---------- Location & contact cards ---------- */
 .visit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; align-items: stretch; }
 .visit-grid .next-mass { background: var(--blue-deep); }
@@ -608,7 +631,7 @@ main:focus { outline: none; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
-  .hero__grid, .split, .contact-grid { grid-template-columns: 1fr; }
+  .hero__grid, .split, .contact-grid, .christmas__grid { grid-template-columns: 1fr; }
   .hero__photo { order: -1; max-width: 640px; margin-inline: auto; width: 100%; }
   .visit-grid { grid-template-columns: 1fr 1fr; }
   .visit-grid .next-mass { grid-column: 1 / -1; }

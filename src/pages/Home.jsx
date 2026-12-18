@@ -59,6 +59,35 @@ export default function Home() {
         </ul></div>
       </div>
 
+      <section className="christmas" aria-labelledby="christmas-title">
+        <div className="container christmas__grid">
+          <Reveal className="christmas__media">
+            <figure className="christmas__figure">
+              <img
+                src={photos.christmasMass.src}
+                srcSet={photos.christmasMass.srcSet}
+                sizes="(max-width: 960px) calc(100vw - 2.5rem), 680px"
+                alt={photos.christmasMass.alt}
+                width={photos.christmasMass.width}
+                height={photos.christmasMass.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </Reveal>
+          <Reveal className="christmas__text" delay={120}>
+            <p className="eyebrow">Celebrating the Nativity</p>
+            <h2 id="christmas-title">Christmas Mass</h2>
+            <p className="lead">Our community gathered as one family to celebrate the birth of our Lord, with prayer, music, and joy.</p>
+            <p className="christmas__verse">“For unto us a child is born, unto us a son is given.”<cite>Isaiah 9:6</cite></p>
+            <div className="btn-row">
+              <ButtonLink to="mass" variant="primary" arrow>Mass &amp; prayer times</ButtonLink>
+              <ButtonLink href={`${pageHref('gallery')}#worship`} variant="secondary" icon="photo">More photos</ButtonLink>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       <Section id="visit" tone="cream" eyebrow="Join us this Sunday" title="Mass, location & contact" center>
         <div className="visit-grid">
           <NextMass compact />
@@ -113,7 +142,7 @@ export default function Home() {
 
       <Section id="life" eyebrow="Our life together" title="Worship, music & fellowship" center>
         <div className="photo-trio">
-          {[photos.christmasMass, photos.afterMass, photos.gathering].map((p, i) => (
+          {[photos.afterMass, photos.gathering, photos.celebration].map((p, i) => (
             <Reveal key={p.src} delay={i * 80}><Photo photo={p} sizes="(max-width: 700px) 100vw, 33vw" /></Reveal>
           ))}
         </div>

@@ -1,3 +1,11 @@
+// Christmas Mass photo, used from its original location in images/ (Vite
+// fingerprints and copies it into the build).
+import christmasMassPhotoUrl from '../../images/Messe de Noel.JPG'
+
+// The file name contains spaces, which would split a srcset entry. Encode
+// only the spaces (the built URL may already be percent-encoded).
+const christmasMassPhoto = christmasMassPhotoUrl.replaceAll(' ', '%20')
+
 // All public content lives here. Everything below comes from the community's
 // original website. Do not add clergy, leadership, addresses, schedules or
 // events until they are confirmed by the community.
@@ -199,9 +207,13 @@ const video = (name, title, width, height) => ({
 })
 
 export const photos = {
-  christmasMass: photo('christmas-mass',
-    'Community members gather with two celebrants in white vestments in front of the altar and crucifix, with Christmas wreaths on the wall behind them.',
-    'Christmas Mass'),
+  christmasMass: {
+    ...photo('christmas-mass',
+      'Christmas Mass group photo: about forty community members, many wearing red scarves and red bow ties, gather on the altar steps around two smiling celebrants in cream and gold vestments, beneath a crucifix with Christmas wreaths on either side.',
+      'Christmas Mass'),
+    src: christmasMassPhoto,
+    srcSet: `media/photos/christmas-mass-800.jpg 800w, ${christmasMassPhoto} 1600w`,
+  },
   baptismMass: photo('baptism-mass',
     'A large group, many dressed in red and white, stands before the altar with a celebrant in red vestments; a woman in white holds a baby.',
     'Baptism Mass'),
