@@ -252,6 +252,17 @@ export const galleryAlbums = [
     items: [photos.christmasMass, photos.baptismMass],
   },
   {
+    id: 'christmas-party',
+    title: 'Samoa Saint Peter Chanel Christmas Party',
+    description: 'Christmas songs performed at the Samoa Saint Peter Chanel Christmas Party. Videos have controls and start only when you press play.',
+    // Titles come from the community's video file names.
+    items: [
+      video('christmas-party-les-anges', '“Les anges dans nos campagnes” — Nsango Enene', 576, 1024),
+      video('christmas-party-nzambe-lokumu', '“Nzambe Lokumu” — Nsango Enene', 576, 1024),
+      video('christmas-party-nsango-enene', 'Nsango Enene', 1024, 576),
+    ],
+  },
+  {
     id: 'community',
     title: 'Community Life',
     items: [photos.afterMass, photos.gathering, photos.celebration, photos.picnic],

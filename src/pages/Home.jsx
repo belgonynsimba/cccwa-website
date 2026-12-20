@@ -151,6 +151,9 @@ export default function Home() {
               <h2 id="christmas-title">Christmas Mass</h2>
               <p className="lead">Our community gathered as one family to celebrate the birth of our Lord, with prayer, music, and joy.</p>
               <p className="christmas__verse">“For unto us a child is born, unto us a son is given.”<cite>Isaiah 9:6</cite></p>
+              <div className="btn-row">
+                <ButtonLink href={`${pageHref('gallery')}#christmas-party`} variant="secondary" icon="video">Watch the Christmas party</ButtonLink>
+              </div>
             </Reveal>
           </div>
 

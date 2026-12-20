@@ -3,7 +3,7 @@ import {
   IconCalendarEvent, IconCalendarPlus, IconChevronLeft, IconChevronRight, IconCircleCheck, IconClock,
   IconConfetti, IconCross, IconDirections, IconFlower, IconHeart, IconHeartHandshake, IconLoader2,
   IconMail, IconMapPin, IconMenu2, IconMessageCircle, IconMusic, IconPhone, IconPhoto, IconPray, IconShield,
-  IconStar, IconUserPlus, IconUsers, IconWorld, IconX,
+  IconStar, IconUserPlus, IconUsers, IconVideo, IconWorld, IconX,
 } from '@tabler/icons-react'
 
 const icons = {
@@ -14,7 +14,7 @@ const icons = {
   directions: IconDirections, flower: IconFlower, heart: IconHeart, handshake: IconHeartHandshake,
   loader: IconLoader2, mail: IconMail, pin: IconMapPin, menu: IconMenu2, message: IconMessageCircle,
   music: IconMusic, phone: IconPhone, photo: IconPhoto, pray: IconPray, shield: IconShield, star: IconStar,
-  'user-plus': IconUserPlus, users: IconUsers, world: IconWorld, close: IconX,
+  'user-plus': IconUserPlus, users: IconUsers, video: IconVideo, world: IconWorld, close: IconX,
 }
 
 // Decorative by default; pass `label` when the icon carries meaning on its own.
